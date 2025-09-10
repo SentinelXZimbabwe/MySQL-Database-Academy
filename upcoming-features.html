@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentinel X - Upcoming Features</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* --- GENERAL STYLES --- */
+body {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+    color: #c9d1d9;
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0 20px;
+    line-height: 1.6;
+}
+
+header {
+    text-align: center;
+    margin: 40px 0 20px;
+}
+
+header h1 {
+    color: #58a6ff;
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #8b949e;
+    font-size: 1.1rem;
+}
+
+/* --- FORM CONTAINER --- */
+section {
+    max-width: 700px;
+    margin: 0 auto 50px;
+    background: #161b22;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+h2 {
+    color: #58a6ff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* --- RADIO BUTTONS --- */
+.radio-group {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.radio-group label {
+    margin: 0 15px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #c9d1d9;
+    transition: color 0.3s;
+}
+
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+.radio-group input[type="radio"]:checked + label {
+    color: #2ea043;
+}
+
+/* --- FORM FIELDS --- */
+label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 15px;
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-size: 1rem;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid #238636;
+}
+
+/* --- BUTTON --- */
+button {
+    width: 100%;
+    padding: 15px;
+    background-color: #238636;
+    color: #fff;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #2ea043;
+    transform: scale(1.05);
+}
+
+/* --- HIDDEN COMPANY FIELDS --- */
+.company-fields {
+    display: none;
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    color: #6e7681;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🎉 Sentinel X Upcoming Features 🎉</h1>
+    <p>Be part of our next-gen platform for teaching <strong>real-time database operations</strong>!  
+    Register now as an individual or institution and get your license for <strong>$80 annually</strong>.</p>
+</header>
+
+<section>
+    <h2>Register Your Interest</h2>
+
+    <div class="radio-group">
+        <input type="radio" id="individual" name="userType" value="individual" checked>
+        <label for="individual">Individual / Agent</label>
+
+        <input type="radio" id="company" name="userType" value="company">
+        <label for="company">Company / Institution</label>
+    </div>
+
+    <form id="registrationForm" onsubmit="submitWhatsApp(event)">
+        <!-- COMMON FIELDS -->
+        <label for="name">Full Name / Company Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <!-- COMPANY SPECIFIC FIELDS -->
+        <div class="company-fields" id="companyFields">
+            <label for="address">Location / Address</label>
+            <textarea id="address" name="address" rows="2"></textarea>
+
+            <label for="operations">Company Operations / Activities</label>
+            <textarea id="operations" name="operations" rows="3"></textarea>
+        </div>
+
+        <button type="submit">Submit Request 🚀</button>
+    </form>
+</section>
+
+<script>
+// Toggle company fields based on selection
+const radios = document.querySelectorAll('input[name="userType"]');
+const companyFields = document.getElementById('companyFields');
+const nameField = document.getElementById('name');
+
+radios.forEach(radio => {
+    radio.addEventListener('change', () => {
+        if(document.getElementById('company').checked) {
+            companyFields.style.display = 'block';
+            nameField.placeholder = "Company / Institution Name";
+        } else {
+            companyFields.style.display = 'none';
+            nameField.placeholder = "Full Name";
+        }
+    });
+});
+
+// WhatsApp submission
+function submitWhatsApp(event) {
+    event.preventDefault();
+    const userType = document.querySelector('input[name="userType"]:checked').value;
+    const phoneNumber = "+263777932721";
+
+    let message = "";
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+
+    if(userType === "individual") {
+        message = `🎯 New Individual Registration:%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0ALicense Fee: $80`;
+    } else {
+        const address = document.getElementById('address').value;
+        const operations = document.getElementById('operations').value;
+        message = `🏢 New Company/Institution Registration:%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AAddress: ${address}%0AOperations: ${operations}%0ALicense Fee: $80`;
+    }
+
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+}
+</script>
+
+<footer>
+    &copy; 2025 Sentinel-X Zimbabwe. All rights reserved.
+</footer>
+
+</body>
+</html>

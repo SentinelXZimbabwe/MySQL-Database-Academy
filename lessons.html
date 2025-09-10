@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel X MySQL Lessons</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { background-color:#0d1117; color:#c9d1d9; font-family:'Roboto', sans-serif; padding:20px; line-height:1.6; }
+        header { text-align:center; margin-bottom:40px; }
+        header h1 { color:#58a6ff; font-size:2.5rem; }
+        header p { color:#8b949e; margin-top:10px; }
+        nav { background-color:#161b22; padding:15px; border-radius:12px; margin-bottom:30px; }
+        nav a { color:#58a6ff; margin:0 10px; text-decoration:none; font-weight:bold; }
+        nav a:hover { color:#2ea043; }
+        section { margin-bottom:40px; }
+        section h2 { color:#58a6ff; margin-bottom:15px; }
+        section pre { background-color:#161b22; padding:15px; border-radius:12px; overflow-x:auto; color:#c9d1d9; }
+        footer { text-align:center; color:#6e7681; margin-top:50px; font-size:0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sentinel X MySQL Lessons</h1>
+        <p>Learn, practice, and deploy MySQL databases locally or on cloud platforms.</p>
+    </header>
+
+    <nav>
+        <a href="#basics">Basics</a>
+        <a href="#commands">Commands</a>
+        <a href="#local">Local Setup</a>
+        <a href="#cloud">Cloud Setup</a>
+        <a href="#projects">Projects</a>
+    </nav>
+
+    <!-- Basics -->
+    <section id="basics">
+        <h2>Introduction to MySQL</h2>
+        <p>MySQL is an open-source relational database management system (RDBMS). It stores data in tables with rows and columns. You can interact with MySQL using the command-line client, GUI tools like MySQL Workbench, or cloud services.</p>
+    </section>
+
+    <!-- Commands -->
+    <section id="commands">
+        <h2>Core MySQL Commands (~50)</h2>
+        <pre>
+-- 1. Connect to MySQL
+mysql -u username -p
+
+-- 2. Show databases
+SHOW DATABASES;
+
+-- 3. Create a database
+CREATE DATABASE mydatabase;
+
+-- 4. Use a database
+USE mydatabase;
+
+-- 5. Drop a database
+DROP DATABASE mydatabase;
+
+-- 6. Show tables
+SHOW TABLES;
+
+-- 7. Create a table
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 8. Drop a table
+DROP TABLE users;
+
+-- 9. Insert data
+INSERT INTO users (name, email) VALUES ('Alice', 'alice@example.com');
+
+-- 10. Select data
+SELECT * FROM users;
+
+-- 11. Select specific columns
+SELECT name, email FROM users;
+
+-- 12. Where clause
+SELECT * FROM users WHERE id = 1;
+
+-- 13. Update data
+UPDATE users SET email = 'alice_new@example.com' WHERE id = 1;
+
+-- 14. Delete data
+DELETE FROM users WHERE id = 1;
+
+-- 15. Order by
+SELECT * FROM users ORDER BY name ASC;
+
+-- 16. Limit results
+SELECT * FROM users LIMIT 5;
+
+-- 17. DISTINCT
+SELECT DISTINCT email FROM users;
+
+-- 18. Aggregate functions
+SELECT COUNT(*) FROM users;
+SELECT AVG(id) FROM users;
+SELECT SUM(id) FROM users;
+
+-- 19. Group by
+SELECT COUNT(*), email FROM users GROUP BY email;
+
+-- 20. Having clause
+SELECT COUNT(*), email FROM users GROUP BY email HAVING COUNT(*) > 1;
+
+-- 21. AND / OR
+SELECT * FROM users WHERE id > 1 AND name='Alice';
+
+-- 22. LIKE
+SELECT * FROM users WHERE name LIKE 'A%';
+
+-- 23. BETWEEN
+SELECT * FROM users WHERE id BETWEEN 1 AND 10;
+
+-- 24. IS NULL / IS NOT NULL
+SELECT * FROM users WHERE email IS NULL;
+
+-- 25. ALTER TABLE
+ALTER TABLE users ADD COLUMN age INT;
+
+-- 26. DROP COLUMN
+ALTER TABLE users DROP COLUMN age;
+
+-- 27. RENAME TABLE
+RENAME TABLE users TO customers;
+
+-- 28. CREATE INDEX
+CREATE INDEX idx_name ON customers(name);
+
+-- 29. DROP INDEX
+DROP INDEX idx_name ON customers;
+
+-- 30. JOINs
+-- INNER JOIN
+SELECT u.name, o.order_id 
+FROM users u
+INNER JOIN orders o ON u.id = o.user_id;
+
+-- LEFT JOIN
+SELECT u.name, o.order_id 
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id;
+
+-- RIGHT JOIN
+SELECT u.name, o.order_id 
+FROM users u
+RIGHT JOIN orders o ON u.id = o.user_id;
+
+-- 31. UNION
+SELECT name FROM users
+UNION
+SELECT name FROM customers;
+
+-- 32. Subqueries
+SELECT * FROM users WHERE id IN (SELECT user_id FROM orders);
+
+-- 33. Transactions
+START TRANSACTION;
+UPDATE users SET email='test@example.com' WHERE id=1;
+COMMIT;
+
+-- 34. Rollback
+ROLLBACK;
+
+-- 35. Create view
+CREATE VIEW user_emails AS SELECT name, email FROM users;
+
+-- 36. Drop view
+DROP VIEW user_emails;
+
+-- 37. Stored procedures
+CREATE PROCEDURE GetUsers() BEGIN SELECT * FROM users; END;
+
+-- 38. Call procedure
+CALL GetUsers();
+
+-- 39. Stored functions
+CREATE FUNCTION GetUserCount() RETURNS INT DETERMINISTIC BEGIN RETURN (SELECT COUNT(*) FROM users); END;
+
+-- 40. Triggers
+CREATE TRIGGER before_user_insert BEFORE INSERT ON users FOR EACH ROW SET NEW.created_at = NOW();
+
+-- 41. Backup database
+mysqldump -u username -p mydatabase > backup.sql;
+
+-- 42. Restore database
+mysql -u username -p mydatabase < backup.sql;
+
+-- 43. Show status
+SHOW STATUS;
+
+-- 44. Show variables
+SHOW VARIABLES;
+
+-- 45. Describe table
+DESCRIBE users;
+
+-- 46. Explain query
+EXPLAIN SELECT * FROM users;
+
+-- 47. Set user password
+ALTER USER 'username'@'localhost' IDENTIFIED BY 'newpassword';
+
+-- 48. Grant privileges
+GRANT ALL PRIVILEGES ON mydatabase.* TO 'username'@'localhost';
+
+-- 49. Revoke privileges
+REVOKE ALL PRIVILEGES ON mydatabase.* FROM 'username'@'localhost';
+
+-- 50. Exit MySQL
+EXIT;
+        </pre>
+    </section>
+
+    <!-- Local Setup -->
+    <section id="local">
+        <h2>Setting Up MySQL Locally</h2>
+        <p>1. Download MySQL Community Server from <a href="https://dev.mysql.com/downloads/" target="_blank">official site</a>.<br>
+           2. Install MySQL and optionally MySQL Workbench.<br>
+           3. Start MySQL server and login with your username and password:<br>
+        <pre>mysql -u root -p</pre>
+        4. Practice all the commands above locally on your machine.
+        </p>
+    </section>
+
+    <!-- Cloud Setup -->
+    <section id="cloud">
+        <h2>Setting Up MySQL on Cloud Platforms</h2>
+        <p>You can deploy MySQL on cloud platforms like AWS RDS, Google Cloud SQL, or Azure Database for MySQL:</p>
+        <ul>
+            <li><strong>AWS RDS:</strong> Launch a MySQL instance, configure security groups, and connect using your client.</li>
+            <li><strong>Google Cloud SQL:</strong> Create a MySQL instance and connect via Cloud Shell or external client.</li>
+            <li><strong>Azure Database for MySQL:</strong> Deploy MySQL server, configure firewall, and connect with Workbench or CLI.</li>
+        </ul>
+        <p>Once connected, you can use all the commands above remotely, just like local MySQL.</p>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2>Practice Projects</h2>
+        <p>1. Build a <strong>Student Management System</strong> database with tables: students, courses, enrollment.<br>
+           2. Build a <strong>Simple E-commerce Database</strong> with tables: products, customers, orders, order_items.<br>
+           3. Create <strong>Reports & Views</strong> using joins, aggregates, and subqueries.<br>
+           4. Deploy any database project to AWS RDS or Google Cloud SQL for real-world practice.
+        </p>
+    </section>
+
+    <footer>
+        &copy; 2025 Sentinel-X Zimbabwe. All rights reserved.
+    </footer>
+
+</body>
+</html>

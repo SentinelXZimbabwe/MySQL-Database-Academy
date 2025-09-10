@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentinel X MySQL Examples - Downloadable Python</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body { background-color:#0d1117; color:#c9d1d9; font-family:'Roboto', sans-serif; padding:20px; line-height:1.6; }
+    header { text-align:center; margin-bottom:40px; }
+    header h1 { color:#58a6ff; font-size:2.5rem; }
+    header p { color:#8b949e; margin-top:10px; }
+    nav { background-color:#161b22; padding:15px; border-radius:12px; margin-bottom:30px; }
+    nav a { color:#58a6ff; margin:0 10px; text-decoration:none; font-weight:bold; }
+    nav a:hover { color:#2ea043; }
+    section { margin-bottom:50px; }
+    section h2 { color:#58a6ff; margin-bottom:15px; }
+    pre { background-color:#161b22; padding:15px; border-radius:12px; overflow-x:auto; color:#c9d1d9; }
+    footer { text-align:center; color:#6e7681; margin-top:50px; font-size:0.9rem; }
+    .download-btn { display:inline-block; margin-top:10px; padding:10px 20px; background-color:#238636; color:#fff; text-decoration:none; border-radius:12px; transition: all 0.3s ease; cursor:pointer; }
+    .download-btn:hover { background-color:#2ea043; transform:scale(1.05); }
+    ul { margin-left:20px; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Sentinel X MySQL + Python Examples</h1>
+    <p>Click to download Python scripts for practice projects directly to your computer.</p>
+</header>
+
+<nav>
+    <a href="#student-system">Student Management</a>
+    <a href="#ecommerce">E-commerce Database</a>
+    <a href="#reports">Reports & Views</a>
+    <a href="#deployment">Deployments</a>
+</nav>
+
+<!-- Student Management System -->
+<section id="student-system">
+    <h2>1. Student Management System</h2>
+    <p>Create a database with tables: <strong>students, courses, enrollment</strong>. Python will interact using <code>mysql-connector-python</code>.</p>
+
+    <pre id="studentCode">
+import mysql.connector
+
+# Connect to MySQL
+conn = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="password",
+    database="student_db"
+)
+cursor = conn.cursor()
+
+# Create tables
+cursor.execute("""
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100)
+)
+""")
+
+cursor.execute("""
+CREATE TABLE courses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100),
+    credits INT
+)
+""")
+
+cursor.execute("""
+CREATE TABLE enrollment (
+    student_id INT,
+    course_id INT,
+    PRIMARY KEY (student_id, course_id),
+    FOREIGN KEY (student_id) REFERENCES students(id),
+    FOREIGN KEY (course_id) REFERENCES courses(id)
+)
+""")
+
+# Insert sample data
+cursor.execute("INSERT INTO students (name,email) VALUES ('Alice','alice@example.com')")
+cursor.execute("INSERT INTO courses (title,credits) VALUES ('Math',3)")
+
+# Enroll student
+cursor.execute("INSERT INTO enrollment (student_id, course_id) VALUES (1,1)")
+
+conn.commit()
+cursor.close()
+conn.close()
+    </pre>
+    <button class="download-btn" onclick="downloadCode('studentCode', 'student_management.py')">Download student_management.py</button>
+</section>
+
+<!-- E-commerce Database -->
+<section id="ecommerce">
+    <h2>2. Simple E-commerce Database</h2>
+    <p>Tables: <strong>products, customers, orders, order_items</strong></p>
+
+    <pre id="ecommerceCode">
+import mysql.connector
+
+# Connect to MySQL
+conn = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="password",
+    database="ecommerce_db"
+)
+cursor = conn.cursor()
+
+# Create tables
+cursor.execute("""
+CREATE TABLE products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    price DECIMAL(10,2)
+)
+""")
+
+cursor.execute("""
+CREATE TABLE customers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100)
+)
+""")
+
+cursor.execute("""
+CREATE TABLE orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT,
+    order_date DATE,
+    FOREIGN KEY (customer_id) REFERENCES customers(id)
+)
+""")
+
+cursor.execute("""
+CREATE TABLE order_items (
+    order_id INT,
+    product_id INT,
+    quantity INT,
+    PRIMARY KEY(order_id, product_id),
+    FOREIGN KEY(order_id) REFERENCES orders(id),
+    FOREIGN KEY(product_id) REFERENCES products(id)
+)
+""")
+
+# Insert sample data
+cursor.execute("INSERT INTO products (name,price) VALUES ('Laptop',1000.00)")
+cursor.execute("INSERT INTO customers (name,email) VALUES ('Bob','bob@example.com')")
+cursor.execute("INSERT INTO orders (customer_id, order_date) VALUES (1,'2025-09-10')")
+cursor.execute("INSERT INTO order_items (order_id,product_id,quantity) VALUES (1,1,2)")
+
+conn.commit()
+cursor.close()
+conn.close()
+    </pre>
+    <button class="download-btn" onclick="downloadCode('ecommerceCode', 'ecommerce.py')">Download ecommerce.py</button>
+</section>
+
+<!-- Reports & Views -->
+<section id="reports">
+    <h2>3. Reports & Views</h2>
+    <p>Generate reports using joins, aggregates, and subqueries.</p>
+
+    <pre id="reportsCode">
+import mysql.connector
+
+# Connect to MySQL
+conn = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="password",
+    database="ecommerce_db"
+)
+cursor = conn.cursor()
+
+# Total orders per customer
+cursor.execute("""
+SELECT c.name, COUNT(o.id) AS total_orders
+FROM customers c
+JOIN orders o ON c.id = o.customer_id
+GROUP BY c.id
+""")
+print("Total orders per customer:")
+print(cursor.fetchall())
+
+# Total spent per customer
+cursor.execute("""
+SELECT c.name, SUM(p.price * oi.quantity) AS total_spent
+FROM customers c
+JOIN orders o ON c.id = o.customer_id
+JOIN order_items oi ON o.id = oi.order_id
+JOIN products p ON oi.product_id = p.id
+GROUP BY c.id
+""")
+print("Total spent per customer:")
+print(cursor.fetchall())
+
+# Create a view for easier reporting
+cursor.execute("""
+CREATE VIEW customer_orders AS
+SELECT c.name AS customer_name, o.id AS order_id, SUM(p.price * oi.quantity) AS order_total
+FROM customers c
+JOIN orders o ON c.id = o.customer_id
+JOIN order_items oi ON o.id = oi.order_id
+JOIN products p ON oi.product_id = p.id
+GROUP BY o.id
+""")
+
+conn.close()
+    </pre>
+    <button class="download-btn" onclick="downloadCode('reportsCode', 'reports.py')">Download reports.py</button>
+</section>
+
+<!-- Deployment Instructions -->
+<section id="deployment">
+    <h2>4. Deployment to Cloud Platforms</h2>
+
+    <h3>AWS RDS Deployment</h3>
+    <ul>
+        <li>Create a MySQL instance on <a href="https://aws.amazon.com/rds/" target="_blank">AWS RDS</a>.</li>
+        <li>Configure username/password, VPC, and allow your IP in security group.</li>
+        <li>Update Python connection host to the RDS endpoint:
+<pre>
+conn = mysql.connector.connect(
+    host="your-rds-endpoint",
+    user="your-username",
+    password="your-password",
+    database="your-db-name"
+)
+</pre>
+        </li>
+    </ul>
+
+    <h3>Google Cloud SQL Deployment</h3>
+    <ul>
+        <li>Create a MySQL instance on <a href="https://cloud.google.com/sql" target="_blank">Google Cloud SQL</a>.</li>
+        <li>Enable public IP or Cloud Shell connection.</li>
+        <li>Update Python connection host to the Cloud SQL public IP:
+<pre>
+conn = mysql.connector.connect(
+    host="your-cloudsql-ip",
+    user="root",
+    password="your-password",
+    database="your-db-name"
+)
+</pre>
+        </li>
+    </ul>
+
+    <h3>Local Deployment</h3>
+    <ul>
+        <li>Install MySQL Community Server locally.</li>
+        <li>Create database and run Python scripts pointing to <code>localhost</code>.</li>
+        <li>All CRUD operations, joins, and views work exactly as in cloud deployment.</li>
+    </ul>
+</section>
+
+<script>
+// Function to download code
+function downloadCode(preId, filename) {
+    const code = document.getElementById(preId).innerText;
+    const blob = new Blob([code], { type: 'text/x-python' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(link.href);
+}
+</script>
+
+<footer>
+    &copy; 2025 Sentinel-X Zimbabwe. All rights reserved.
+</footer>
+
+</body>
+</html>

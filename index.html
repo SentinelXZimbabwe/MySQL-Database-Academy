@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sentinel X - Learn MySQL the smart way, designed and maintained by Sentinel-X Zimbabwe.">
+<title>Sentinel X MySQL Academy</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for Icons -->
+<script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous"></script>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif; }
+body { background: linear-gradient(135deg,#0d1117,#161b22); color:#c9d1d9; text-align:center; padding:20px; display:flex; flex-direction:column; align-items:center; }
+
+header { margin-bottom:50px; animation:fadeIn 1s ease-in-out; max-width:1200px; width:100%; }
+header img { width:100px; margin-bottom:15px; animation:logoBounce 1s ease; }
+header h1 { color:#58a6ff; font-size:3rem; margin-bottom:10px; animation:fadeInDown 1s ease; }
+header p { color:#8b949e; font-size:1.2rem; line-height:1.5; animation:fadeInUp 1s ease; }
+
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; max-width:1200px; width:100%; margin:0 auto; padding-bottom:40px; }
+.card { background-color:#161b22; border-radius:15px; padding:25px; transition:transform 0.4s, box-shadow 0.4s; cursor:pointer; animation:cardFadeIn 1s ease; display:flex; flex-direction:column; justify-content:space-between; }
+.card:hover { transform:scale(1.05); box-shadow:0 12px 25px rgba(0,0,0,0.6); }
+.card h3 { color:#58a6ff; margin-bottom:15px; font-size:1.5rem; display:flex; align-items:center; justify-content:center; gap:10px; }
+.card p { color:#8b949e; line-height:1.5; margin-bottom:15px; flex-grow:1; }
+.card a { display:inline-block; padding:10px 20px; background-color:#238636; color:#fff; border-radius:12px; text-decoration:none; transition:all 0.3s; align-self:center; }
+.card a:hover { background-color:#2ea043; transform:scale(1.05); }
+
+footer { margin-top:50px; color:#6e7681; font-size:0.9rem; width:100%; text-align:center; }
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes fadeInDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+@keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+@keyframes logoBounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-15px);} }
+@keyframes cardFadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+/* --- RESPONSIVE LAYOUT --- */
+@media(max-width:768px){
+    header h1 { font-size:2.2rem; }
+    header p { font-size:1rem; }
+    .cards { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; }
+    .card h3 { font-size:1.3rem; }
+}
+
+@media(max-width:480px){
+    header h1 { font-size:1.8rem; }
+    header p { font-size:0.95rem; }
+    .cards { grid-template-columns:1fr; gap:15px; padding:0 10px; }
+    .card { padding:20px; }
+    .card h3 { font-size:1.2rem; }
+    .card p { font-size:0.95rem; }
+    .card a { font-size:0.95rem; padding:8px 16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <img src="logo/main-logo.png" alt="Sentinel X Logo">
+    <h1>🛡️ Sentinel X MySQL Academy</h1>
+    <p>Master MySQL databases the smart, modular way.<br>Designed and maintained by <strong>Sentinel-X Zimbabwe</strong>.</p>
+</header>
+
+<section class="cards">
+    <!-- Lessons -->
+    <div class="card">
+        <h3>📚 Lessons</h3>
+        <p>Step-by-step tutorials covering 40–50 MySQL commands. Learn to work both locally and on cloud platforms.</p>
+        <a href="lessons.html">Start Learning <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Practice Projects -->
+    <div class="card">
+        <h3>💻 Practice Projects</h3>
+        <p>Hands-on Python + MySQL projects like Student Management System, E-commerce DB, and Reports & Views. Download code & run locally or on cloud.</p>
+        <a href="examples.html">Explore Projects <i class="fas fa-download"></i></a>
+    </div>
+
+    <!-- Upcoming Features -->
+    <div class="card">
+        <h3>🚀 Upcoming Features</h3>
+        <p>Sign up as an individual or institution to join our next-gen real-time database platform. License fee: $80 annually.</p>
+        <a href="upcoming-features.html">Register Interest <i class="fas fa-user-plus"></i></a>
+    </div>
+
+    <!-- Cloud Deployment -->
+    <div class="card">
+        <h3>☁️ Cloud Deployment</h3>
+        <p>Learn how to deploy MySQL databases to AWS RDS and Google Cloud SQL with ready-to-run Python scripts and step-by-step instructions.</p>
+        <a href="examples.html#deployment">View Cloud Guides <i class="fas fa-cloud-upload-alt"></i></a>
+    </div>
+
+    <!-- Downloads -->
+    <div class="card">
+        <h3>📥 Downloads</h3>
+        <p>Get Python scripts, SQL files, and cheat sheets to practice offline and integrate with Sentinel X Academy modules.</p>
+        <a href="examples.html#downloads">Download Resources <i class="fas fa-file-download"></i></a>
+    </div>
+</section>
+
+<footer>
+    &copy; 2025 Sentinel-X Zimbabwe. All rights reserved.
+</footer>
+
+</body>
+</html>
